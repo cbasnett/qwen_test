@@ -3,6 +3,7 @@ description: Perform strict QA review of a completed task before PR creation or 
 ---
 
 Argument expected: task id, for example /qa-task T-012
+You should use
 
 Do this:
 1. Read the task definition from memory-bank/tasks.md.
@@ -16,3 +17,10 @@ Do this:
    - CHANGES REQUIRED: include an exact punch list
 8. Update memory-bank/progress.md with the QA result.
 9. If approved, recommend /ship-task <TASK_ID>.
+
+## QA EXCEPTION: PYTHON DOCSTRINGS
+
+Do NOT flag valid Python docstrings as markdown-formatting violations.
+
+`"""` is valid in Python source files.
+Only flag triple quotes in Roo markdown/control files such as `.roo/**`, `.roorules`, `.roomodes`, or Roo prompt/spec markdown.

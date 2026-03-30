@@ -18,6 +18,7 @@ Use a small local-model team to plan, implement, QA, and ship software reliably.
 5. Run targeted tests and relevant quality checks after implementation.
 6. Open a PR with gh, have QA review, then merge if approved.
 7. Update memory-bank status after every material change.
+8. Always activate the virtualenv (.venv) before running any commands. Use: `bash -c "source .venv/bin/activate && <command>"`
 
 ## Task quality rules
 - Every task must have:
@@ -77,3 +78,39 @@ When editing files:
 ## Escalation
 If requirements are unclear, make the safest reasonable assumption and record it in the memory bank.
 If a task is blocked, document the blocker and propose the smallest unblocking step.
+
+## Critical
+
+When removing merge conflict markers like '>>>>>>> REPLACE:' from files, you MUST escape them
+in your SEARCH section by prepending a backslash (\) at the beginning of the line:
+
+CORRECT FORMAT:
+
+<<<<<<< SEARCH
+content before
+\>>>>>>> REPLACE:    <-- Note the backslash here in this example
+content after
+=======
+replacement content
+>>>>>>> REPLACE
+
+Without escaping, the system confuses your content with diff syntax markers.
+You may use multiple diff blocks in a single diff request, but ANY of ONLY the following separators that occur within SEARCH or REPLACE content must be escaped, as follows:
+\<<<<<<< SEARCH>?
+\=======
+\>>>>>>> REPLACE
+
+</error_details>
+
+## Critical
+
+<error_details>
+Search and replace content are identical - no changes would be made
+
+Debug Info:
+- Search and replace must be different to make changes
+- Use read_file to verify the content you want to change
+</error_details>
+
+You should validate to ensure that you are actually making a change, rather than blindly attempting to.
+You should ensure that search and replace are not the same, if they are you should move on.

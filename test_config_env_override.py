@@ -36,7 +36,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "env-token-123")
             assert config.github["token"] == "env-token-123"
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -58,7 +58,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "true")
             assert config.github["token"] is True
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -80,7 +80,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "false")
             assert config.github["token"] is False
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -102,7 +102,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "42")
             assert config.github["token"] == 42
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -124,7 +124,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "3.14")
             assert config.github["token"] == 3.14
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -166,7 +166,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "yes")
             assert config.github["token"] is True
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -188,7 +188,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "1")
             assert config.github["token"] is True
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]
@@ -210,7 +210,7 @@ github:
         try:
             config = Config(config_path)
             config.load()
-            config.set_env_override("github.token", "github.token")
+            config.set_env_override("github.token", "abc")
             assert config.github["token"] == "abc"
         finally:
             del os.environ["ROO_GITHUB_TOKEN"]

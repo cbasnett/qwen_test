@@ -74,32 +74,54 @@ class Config:
         return value
 
     def set_env_override(self, key: str, value: str) -> None:
-        """Set a configuration value from environment variable."""
+        """Set a configuration value from environment variable or fallback to value."""
         env_key = f"ROO_{key.upper()}"
         env_value = os.environ.get(env_key)
+
+        # Use env value if present, otherwise use the provided value
         if env_value is not None:
-            # Parse boolean and numeric values
+            # Parse boolean and numeric values from env
             if env_value.lower() in ("true", "yes", "1"):
-                value = True
+                final_value = True
             elif env_value.lower() in ("false", "no", "0"):
-                value = False
+                final_value = False
             else:
                 try:
-                    value = int(env_value)
+                    final_value = int(env_value)
                 except ValueError:
                     try:
-                        value = float(env_value)
+                        final_value = float(env_value)
                     except ValueError:
-                        pass  # Keep as string
-            # Update the config
-            keys = key.split(".")
-            current = self._config
-            for k in keys[:-1]:
-                current = current.get(k, {})
-            current[keys[-1]] = value
+                        final_value = env_value  # Keep as string
+        else:
+            # No env var, use the provided value (parse it too)
+            if value.lower() in ("true", "yes", "1"):
+                final_value = True
+            elif value.lower() in ("false", "no", "0"):
+                final_value = False
+            else:
+                try:
+                    final_value = int(value)
+                except ValueError:
+                    try:
+                        final_value = float(value)
+                    except ValueError:
+                        final_value = value  # Keep as string
+
+        # Update the config - use deep copy to avoid modifying original
+        import copy
+        self._config = copy.deepcopy(self._config)
+        keys = key.split(".")
+        current = self._config
+        for k in keys[:-1]:
+            current = current.get(k, {})
+        current[keys[-1]] = final_value
 
     def validate(self) -> bool:
         """Validate configuration completeness."""
+        # Handle missing file gracefully
+        if not self._config:
+            return False
         required_fields = ["ollama", "github"]
         for field in required_fields:
             if field not in self._config:
@@ -107,5 +129,6 @@ class Config:
         return True
 
     def to_dict(self) -> Dict[str, Any]:
-        """Return configuration as dictionary."""
-        return self._config.copy()
+        """Return configuration as dictionary (deep copy)."""
+        import copy
+        return copy.deepcopy(self._config)
