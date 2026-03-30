@@ -1,0 +1,79 @@
+# RooCode Project Rules: Local Mini Developer Team
+
+## Mission
+Use a small local-model team to plan, implement, QA, and ship software reliably.
+
+## Model intent
+- mini-architect: qwen3.5:9b
+- mini-qa: qwen3.5:9b
+- mini-release-manager: qwen3.5:9b
+- mini-implementer: qwen3-coder:latest
+- Ollama endpoint: http://192.168.1.160:11434
+
+## Global workflow
+1. Bootstrap or refresh the memory bank before major work.
+2. Break work into small tasks with acceptance criteria and test expectations.
+3. QA every task definition before implementation starts.
+4. Implement one approved task at a time.
+5. Run targeted tests and relevant quality checks after implementation.
+6. Open a PR with gh, have QA review, then merge if approved.
+7. Update memory-bank status after every material change.
+
+## Task quality rules
+- Every task must have:
+  - task id
+  - title
+  - objective
+  - scope in / out
+  - files or areas likely affected
+  - dependencies
+  - acceptance criteria
+  - required tests
+  - risks or edge cases
+  - definition of done
+- Tasks must be small enough for a single focused implementation cycle.
+- If a task is too large, split it before implementation.
+
+## Implementation rules
+- Implement exactly one approved task at a time.
+- Do not mix unrelated refactors into the same task.
+- Write or update tests with code changes.
+- Prefer simple, explicit, maintainable solutions.
+- Preserve existing conventions unless the task explicitly changes them.
+
+## QA rules
+- QA must review task definitions before implementation.
+- QA must review code after implementation and before merge.
+- Reject work that fails tests, weakens coverage, or does not meet acceptance criteria.
+
+## GitHub rules
+- Use gh for branch, commit, PR, review, and merge workflows.
+- Branch names should include the task id and a short slug.
+- PR titles should include the task id.
+- Merge only after QA approval and passing checks.
+
+## Memory bank rules
+Maintain these files under memory-bank/:
+- project.md
+- architecture.md
+- roadmap.md
+- tasks.md
+- progress.md
+
+Keep them concise, current, and aligned with the repository state.
+
+## Critical output safety
+Never output merge conflict markers or malformed patch content.
+The following strings are forbidden in generated content unless enclosed in a fenced code block for explanation only:
+- <<<<<<<
+- =======
+- >>>>>>>
+
+When editing files:
+- produce clean final content
+- do not emit conflict-marker style text
+- do not rely on ambiguous diffs
+
+## Escalation
+If requirements are unclear, make the safest reasonable assumption and record it in the memory bank.
+If a task is blocked, document the blocker and propose the smallest unblocking step.
