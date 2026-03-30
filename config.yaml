@@ -1,0 +1,33 @@
+# Configuration file for ROO Code Orchestrator
+# Environment variables override these values (prefix with ROO_)
+
+# Ollama API configuration
+ollama:
+  url: http://localhost:11434
+  timeout: 60
+  retry_count: 3
+
+# GitHub API configuration
+github:
+  token: ${GITHUB_TOKEN}
+  base_url: https://api.github.com
+  rate_limit_delay: 1000  # ms
+
+# Model mapping for role assignment
+models:
+  architect: qwen3.5:9b
+  qa: qwen3.5:9b
+  release-manager: qwen3.5:9b
+  implementer: qwen3-coder:latest
+  ask: qwen3.5:9b
+  debug: qwen3.5:9b
+
+# Task scheduling
+scheduler:
+  bug_hunt_interval: 3600  # seconds
+  idle_detection_interval: 300  # seconds
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
