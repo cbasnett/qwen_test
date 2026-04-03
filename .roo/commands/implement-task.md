@@ -3,6 +3,7 @@ description: Implement one approved task with tests and a clean local validation
 ---
 
 Argument expected: task id, for example /implement-task T-012
+Switch to Mini Implementor
 
 Do this:
 1. Read the specified task from memory-bank/tasks.md.

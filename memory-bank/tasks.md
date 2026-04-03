@@ -172,7 +172,7 @@ Create the MemoryBank class for persistent project context storage.
 
 ---
 
-## Task T-004: Implement OllamaClient module
+## Task T-004: Implement OllamaClient module [SHIPPED]
 
 ### Objective
 Create the OllamaClient class for interacting with the Ollama API.
@@ -197,18 +197,18 @@ Create the OllamaClient class for interacting with the Ollama API.
 - Task T-002 (Config module)
 
 ### Acceptance Criteria
-- [ ] `ollama_client.py` module exists
-- [ ] `OllamaClient` class has `chat()` method
-- [ ] Retries on network errors (max 3)
-- [ ] Timeout after 60 seconds
-- [ ] Validates JSON responses
-- [ ] Model selection works correctly
+- [x] `ollama_client.py` module exists
+- [x] `OllamaClient` class has `chat()` method
+- [x] Retries on network errors (max 3)
+- [x] Timeout after 60 seconds
+- [x] Validates JSON responses
+- [x] Model selection works correctly
 
 ### Required Tests
-- [ ] `test_ollama_chat.py`: Test chat completion
-- [ ] `test_ollama_retry.py`: Test retry logic
-- [ ] `test_ollama_timeout.py`: Test timeout handling
-- [ ] Manual check: Verify Ollama endpoint is reachable
+- [x] `test_ollama_chat.py`: Test chat completion
+- [x] `test_ollama_retry.py`: Test retry logic
+- [x] `test_ollama_timeout.py`: Test timeout handling
+- [x] Manual check: Verify Ollama endpoint is reachable
 
 ### Risks / Edge Cases
 - Ollama service unavailable
@@ -216,10 +216,15 @@ Create the OllamaClient class for interacting with the Ollama API.
 - Rate limiting
 
 ### Definition of Done
-- [ ] Code implemented
-- [ ] Tests added
-- [ ] Retry logic verified
-- [ ] Memory bank updated
+- [x] Code implemented
+- [x] Tests added
+- [x] Retry logic verified
+- [x] Memory bank updated
+
+### Implementation Notes
+- Committed to main branch
+- All applicable tests passed
+- Commit: TBD
 
 ---
 

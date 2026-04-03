@@ -3,7 +3,7 @@ description: Perform strict QA review of a completed task before PR creation or 
 ---
 
 Argument expected: task id, for example /qa-task T-012
-You should use
+Switch to Mini QA
 
 Do this:
 1. Read the task definition from memory-bank/tasks.md.

@@ -3,6 +3,7 @@ description: Select the next approved task, verify it is QA-ready, and prepare i
 ---
 
 Use memory-bank/tasks.md and memory-bank/progress.md as the source of truth.
+Switch to Mini Architect
 
 Do this:
 1. Identify the highest-priority incomplete task that is not blocked.
@@ -21,3 +22,4 @@ Do this:
    - required tests
    - constraints
 6. End by recommending /implement-task <TASK_ID>.
+If you can run /implement-task <TASK_ID> in a new command please do

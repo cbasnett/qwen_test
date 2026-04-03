@@ -3,7 +3,7 @@ description: Create commit and PR with gh, then merge if QA-approved and checks 
 ---
 
 Argument expected: task id, for example /ship-task T-012
-
+Switch to Mini Release Manager
 Do this:
 1. Confirm the task has a QA-approved state recorded in memory-bank/progress.md.
 2. Create a concise commit tied to the task id.
